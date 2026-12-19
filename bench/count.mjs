@@ -5,7 +5,7 @@
 // - vinext: the client entry, _app and the page, with their static imports and
 //   CSS, from the Vite manifest (.vite/manifest.json).
 //
-// Usage: node scripts/count.mjs [distDir …]   (default: the builds in apps/shop)
+// Usage: node bench/count.mjs [distDir …]   (default: the builds in apps/shop)
 
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";

@@ -16,7 +16,7 @@
     "start:turbopack:js-max": "pnpm --filter @example/shop start:turbopack:js-max",
     "start:turbopack:css-graph": "pnpm --filter @example/shop start:turbopack:css-graph",
     "start:vinext": "pnpm --filter @example/shop start:vinext",
-    "count": "node scripts/count.mjs",
+    "count": "node bench/count.mjs",
     "bench": "node bench/run.mjs",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write ."

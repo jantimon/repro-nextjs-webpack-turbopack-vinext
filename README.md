@@ -2,7 +2,7 @@
 
 We compared webpack, Turbopack and vinext to see how the choice of bundler affects the experience of **end users** of Next.js sites.
 
-<img src="docs/hero.svg" width="880" alt="Product page in Chrome, emulated: iPhone 13 profile, 4G, one filmstrip per build. First paint after first byte: webpack 264 ms, webpack CSS first 179 ms, Turbopack 251 ms, vinext 268 ms. webpack is hydrated at 349 ms, webpack CSS first at 401 ms (52 ms later), Turbopack at 479 ms (130 ms later), vinext at 460 ms (111 ms later). Files at start: webpack and webpack CSS first 20 JS and 4 CSS, Turbopack 15 JS and 164 CSS, vinext 129 JS and 107 CSS.">
+<img src="hero.svg" width="880" alt="Product page in Chrome, emulated: iPhone 13 profile, 4G, one filmstrip per build. First paint after first byte: webpack 264 ms, webpack CSS first 179 ms, Turbopack 251 ms, vinext 268 ms. webpack is hydrated at 349 ms, webpack CSS first at 401 ms (52 ms later), Turbopack at 479 ms (130 ms later), vinext at 460 ms (111 ms later). Files at start: webpack and webpack CSS first 20 JS and 4 CSS, Turbopack 15 JS and 164 CSS, vinext 129 JS and 107 CSS.">
 
 ## Chrome, emulated: iPhone 13 profile, throttled 4G
 
