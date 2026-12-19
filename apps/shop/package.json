@@ -4,10 +4,12 @@
   "type": "module",
   "scripts": {
     "build:webpack": "NEXT_DIST_DIR=.next-webpack next build --webpack",
+    "build:webpack:css-first": "NEXT_DIST_DIR=.next-webpack-css-first WEBPACK_CSS_FIRST=1 next build --webpack",
     "build:turbopack": "NEXT_DIST_DIR=.next-turbopack next build",
     "build:turbopack:js-max": "NEXT_DIST_DIR=.next-turbopack-js-max TURBOPACK_JS_MAX=1 next build",
     "build:turbopack:css-graph": "NEXT_DIST_DIR=.next-turbopack-css-graph TURBOPACK_CSS_GRAPH=1 next build",
     "start:webpack": "NEXT_DIST_DIR=.next-webpack next start --port 3100",
+    "start:webpack:css-first": "NEXT_DIST_DIR=.next-webpack-css-first next start --port 3600",
     "start:turbopack": "NEXT_DIST_DIR=.next-turbopack next start --port 3200",
     "start:turbopack:js-max": "NEXT_DIST_DIR=.next-turbopack-js-max next start --port 3300",
     "start:turbopack:css-graph": "NEXT_DIST_DIR=.next-turbopack-css-graph next start --port 3500",

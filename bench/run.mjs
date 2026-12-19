@@ -31,6 +31,12 @@ const vinext = (dist, port) => [
 
 const BUILDS = [
   { name: "webpack", dist: ".next-webpack", script: "build:webpack", start: next },
+  {
+    name: "webpack css-first",
+    dist: ".next-webpack-css-first",
+    script: "build:webpack:css-first",
+    start: next,
+  },
   { name: "Turbopack", dist: ".next-turbopack", script: "build:turbopack", start: next },
   {
     name: "Turbopack js-max",

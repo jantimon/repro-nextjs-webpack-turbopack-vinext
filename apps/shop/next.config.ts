@@ -24,6 +24,8 @@ function experimental() {
 export const nextConfig = {
   // Each build writes to its own folder so the builds can sit side by side.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Only the "css-first" build reads pages/_document.ts.
+  pageExtensions: process.env.WEBPACK_CSS_FIRST ? ["tsx", "ts"] : ["tsx"],
   reactStrictMode: true,
   transpilePackages: [
     "@example/account",

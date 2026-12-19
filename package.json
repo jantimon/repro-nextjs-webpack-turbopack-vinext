@@ -5,11 +5,13 @@
   "packageManager": "pnpm@10.17.1",
   "scripts": {
     "build:webpack": "pnpm --filter @example/shop build:webpack",
+    "build:webpack:css-first": "pnpm --filter @example/shop build:webpack:css-first",
     "build:turbopack": "pnpm --filter @example/shop build:turbopack",
     "build:turbopack:js-max": "pnpm --filter @example/shop build:turbopack:js-max",
     "build:turbopack:css-graph": "pnpm --filter @example/shop build:turbopack:css-graph",
     "build:vinext": "pnpm --filter @example/shop build:vinext",
     "start:webpack": "pnpm --filter @example/shop start:webpack",
+    "start:webpack:css-first": "pnpm --filter @example/shop start:webpack:css-first",
     "start:turbopack": "pnpm --filter @example/shop start:turbopack",
     "start:turbopack:js-max": "pnpm --filter @example/shop start:turbopack:js-max",
     "start:turbopack:css-graph": "pnpm --filter @example/shop start:turbopack:css-graph",

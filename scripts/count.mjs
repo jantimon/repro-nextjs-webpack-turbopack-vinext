@@ -53,6 +53,7 @@ const pages = [
 
 const builds = {
   ".next-webpack": "build:webpack",
+  ".next-webpack-css-first": "build:webpack:css-first",
   ".next-turbopack": "build:turbopack",
   ".next-turbopack-js-max": "build:turbopack:js-max",
   ".next-turbopack-css-graph": "build:turbopack:css-graph",
