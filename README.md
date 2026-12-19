@@ -24,16 +24,17 @@ We compared webpack, Turbopack and vinext to see how the choice of bundler affec
 | --------- | ----------------------: | ---------------------------: | ----------------: | -------------: | ----------------: |
 | webpack   |                  20 / 4 |                      14.6 KB |            594 ms |        1006 ms |                 – |
 | Turbopack |                15 / 164 |                      36.7 KB |           1175 ms | 1262 ms (+256) |                 – |
-| vinext    |               129 / 107 |                      30.0 KB |      631 ms (+37) | 1382 ms (+376) |                 – |
+| vinext    |               129 / 107 |                      30.0 KB |            631 ms | 1382 ms (+376) |                 – |
 
 ### Moto G71, Android 11, Chrome 152
 
 | Build     | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |       Hydrated | First working tap |
 | --------- | ----------------------: | ---------------------------: | ----------------: | -------------: | ----------------: |
-| webpack   |                  20 / 4 |                      14.6 KB |           1895 ms |        2230 ms |                 – |
-| Turbopack |                15 / 164 |                      36.7 KB |           1271 ms | 2485 ms (+255) |                 – |
+| webpack   |                  20 / 4 |                      14.6 KB |            906 ms |        1306 ms |                 – |
+| Turbopack |                15 / 164 |                      36.7 KB |            838 ms | 1662 ms (+356) |                 – |
+| vinext    |               129 / 107 |                      30.0 KB |           1400 ms | 1677 ms (+371) |                 – |
 
-Median of 10 runs, through BrowserStack's tunnel (160–330 ms round trip) to the same server.
+Median of 10 runs, through BrowserStack's tunnel (130–160 ms round trip) to the same server.
 
 ## Reproduce on branch `vinext`
 
