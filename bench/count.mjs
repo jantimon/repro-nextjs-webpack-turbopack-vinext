@@ -3,7 +3,7 @@
 // plus the page (what the HTML links to). Polyfills are left out: modern
 // browsers skip them.
 //
-// Usage: node scripts/count.mjs [distDir …]   (default: the builds in apps/shop)
+// Usage: node bench/count.mjs [distDir …]   (default: the builds in apps/shop)
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
