@@ -16,15 +16,13 @@
     "start:vinext": "pnpm --filter @example/shop start:vinext",
     "count": "node bench/count.mjs",
     "bench": "node bench/run.mjs",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --write ."
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "playwright": "1.65.1",
-    "prettier": "^3.10.3",
     "typescript": "6.0.3"
   }
 }
