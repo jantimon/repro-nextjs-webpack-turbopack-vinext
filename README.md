@@ -2,9 +2,9 @@
 
 On 4G, webpack starts the product page with 4 stylesheets and is hydrated at 421 ms; Turbopack loads 164 stylesheets, paints 44 ms earlier and is hydrated 78 ms later; vinext loads 107, paints 45 ms earlier and is hydrated 63 ms later.
 
-<img src="docs/hero.svg" width="880" alt="Product page on 4G, one filmstrip per build. Turbopack and vinext paint first: first paint at 252 and 251 ms after first byte, webpack at 296 ms. webpack is hydrated at 421 ms, Turbopack at 499 ms (78 ms later), vinext at 484 ms (63 ms later). Files at start: webpack 20 JS and 4 CSS, Turbopack 15 JS and 164 CSS, vinext 129 JS and 107 CSS.">
+<img src="docs/hero.svg" width="880" alt="Product page in Chrome, emulated: iPhone 13 profile, 4G, one filmstrip per build. Turbopack and vinext paint first: first paint at 252 and 251 ms after first byte, webpack at 296 ms. webpack is hydrated at 421 ms, Turbopack at 499 ms (78 ms later), vinext at 484 ms (63 ms later). Files at start: webpack 20 JS and 4 CSS, Turbopack 15 JS and 164 CSS, vinext 129 JS and 107 CSS.">
 
-## Emulated: Chrome with iPhone 13 profile, throttled 4G
+## Chrome, emulated: iPhone 13 profile, throttled 4G
 
 | Build                                                       | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |     Hydrated | First working tap |
 | ----------------------------------------------------------- | ----------------------: | ---------------------------: | ----------------: | -----------: | ----------------: |
@@ -16,14 +16,23 @@ On 4G, webpack starts the product page with 4 stylesheets and is hydrated at 421
 
 `/product/tarnwick-ridge-2-tent`, 4G (60 ms RTT, 9 Mbit/s down, 1.5 Mbit/s up), HTTP/2, median of 30 runs, ms after the HTML's first byte. Next.js 16.4.6, vinext 1.4.9, React 19.3.1, `@yak/react` 10.2.3.
 
-## Real devices on [BrowserStack](https://www.browserstack.com/open-source) (open source program): webpack vs Turbopack
+## Real devices on [BrowserStack](https://www.browserstack.com/open-source) (open source program)
 
-| Device                             | webpack | Turbopack |  Gap |
-| ---------------------------------- | ------: | --------: | ---: |
-| iPhone 13, iOS 18.4.1, Safari 18.4 | 1064 ms |   1234 ms | +170 |
-| Moto G71, Android 11, Chrome 152   | 2377 ms |   2582 ms | +205 |
+### iPhone 13, iOS 18.4.1, Safari 18.4
 
-Hydrated, median of 10 runs, through BrowserStack's tunnel (170–350 ms round trip) to the same server.
+| Build     | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |       Hydrated | First working tap |
+| --------- | ----------------------: | ---------------------------: | ----------------: | -------------: | ----------------: |
+| webpack   |                  20 / 4 |                      14.6 KB |            482 ms |        1064 ms |                 – |
+| Turbopack |                15 / 164 |                      36.7 KB |            730 ms | 1234 ms (+170) |                 – |
+
+### Moto G71, Android 11, Chrome 152
+
+| Build     | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |       Hydrated | First working tap |
+| --------- | ----------------------: | ---------------------------: | ----------------: | -------------: | ----------------: |
+| webpack   |                  20 / 4 |                      14.6 KB |           1972 ms |        2377 ms |                 – |
+| Turbopack |                15 / 164 |                      36.7 KB |           1256 ms | 2582 ms (+205) |                 – |
+
+Median of 10 runs, through BrowserStack's tunnel (170–350 ms round trip) to the same server.
 
 ## Reproduce on branch `vinext`
 
