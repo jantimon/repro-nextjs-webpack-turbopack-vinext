@@ -12,18 +12,19 @@ We compared webpack, Turbopack and vinext to see how the choice of bundler affec
 | Turbopack                                                   |                15 / 164 |                      36.7 KB |            246 ms | 472 ms (+132) |     500 ms (+127) |
 | Turbopack, fewer JS files (`build:turbopack:js-max`)        |                 5 / 164 |                      36.7 KB |            242 ms | 455 ms (+115) |     483 ms (+110) |
 | Turbopack, graph CSS chunking (`build:turbopack:css-graph`) |                15 / 173 |                      37.4 KB |            248 ms | 475 ms (+135) |     499 ms (+126) |
-| vinext                                                      |               129 / 107 |                      30.0 KB |            272 ms | 454 ms (+114) |     487 ms (+114) |
+| [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |            272 ms | 454 ms (+114) |     487 ms (+114) |
 
 `/product/tarnwick-ridge-2-tent`, 4G (60 ms RTT, 9 Mbit/s down, 1.5 Mbit/s up), HTTP/2, median of 30 runs, ms after the HTML's first byte. Next.js 16.4.6, vinext 1.4.9, React 19.3.1, `@yak/react` 10.2.3.
 
 ## Real devices on [BrowserStack](https://www.browserstack.com/open-source) (open source program)
 
-### iPhone 13, iOS 18.4.1, Safari 18.4
+### iPhone 13, iOS 18.3.1, Safari 18.3
 
 | Build     | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |       Hydrated | First working tap |
 | --------- | ----------------------: | ---------------------------: | ----------------: | -------------: | ----------------: |
-| webpack   |                  20 / 4 |                      14.6 KB |            589 ms |         926 ms |                 – |
-| Turbopack |                15 / 164 |                      36.7 KB |            596 ms | 1152 ms (+226) |                 – |
+| webpack   |                  20 / 4 |                      14.6 KB |            594 ms |        1006 ms |                 – |
+| Turbopack |                15 / 164 |                      36.7 KB |           1175 ms | 1262 ms (+256) |                 – |
+| vinext    |               129 / 107 |                      30.0 KB |      631 ms (+37) | 1382 ms (+376) |                 – |
 
 ### Moto G71, Android 11, Chrome 152
 
