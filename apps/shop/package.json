@@ -10,7 +10,9 @@
     "start:webpack": "NEXT_DIST_DIR=.next-webpack next start --port 3100",
     "start:turbopack": "NEXT_DIST_DIR=.next-turbopack next start --port 3200",
     "start:turbopack:js-max": "NEXT_DIST_DIR=.next-turbopack-js-max next start --port 3300",
-    "start:turbopack:css-graph": "NEXT_DIST_DIR=.next-turbopack-css-graph next start --port 3500"
+    "start:turbopack:css-graph": "NEXT_DIST_DIR=.next-turbopack-css-graph next start --port 3500",
+    "build:vinext": "vite build",
+    "start:vinext": "vinext start --outDir dist-vinext --port 3400"
   },
   "dependencies": {
     "@example/account": "workspace:*",
@@ -34,5 +36,10 @@
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vinext": "1.4.9",
+    "vite": "^8.4.4"
   }
 }

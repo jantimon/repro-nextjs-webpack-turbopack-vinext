@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .next-*/
+dist-vinext/
 .swc/
 next-env.d.ts
 *.tsbuildinfo

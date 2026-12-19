@@ -23,6 +23,11 @@ const next = (dist, port) => [
   ["start", "--port", port, ...host],
   { NEXT_DIST_DIR: dist },
 ];
+const vinext = (dist, port) => [
+  bin("vinext"),
+  ["start", "--outDir", dist, "--port", port, ...host],
+  {},
+];
 
 const BUILDS = [
   { name: "webpack", dist: ".next-webpack", script: "build:webpack", start: next },
@@ -39,6 +44,7 @@ const BUILDS = [
     script: "build:turbopack:css-graph",
     start: next,
   },
+  { name: "vinext", dist: "dist-vinext", script: "build:vinext", start: vinext },
 ];
 
 const NETWORK = { rttMs: 60, downKbit: 9_000, upKbit: 1_500 };
