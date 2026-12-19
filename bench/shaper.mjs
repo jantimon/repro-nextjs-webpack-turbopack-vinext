@@ -5,6 +5,7 @@
 // The link, per direction, shared by all connections:
 // - bandwidth plus half the round trip of delay; 40 B of TCP/IP header for every 1460 B segment
 //   a connection begins, counted over everything that connection has sent so far;
+// - toward the browser, each 1460 B segment is delivered as soon as it has crossed;
 // - TCP slow start per connection: the window starts at 10 segments and grows by the bytes
 //   acknowledged one round trip after they left the link;
 // - opening a tunnel costs one round trip (the TCP handshake).
@@ -80,35 +81,44 @@ function shapedSocket(client, firstBytes, scheduler) {
   let sentDown = 0;
   let sentUp = 0;
 
+  // Sends the waiting write segment by segment, each delivered when it has crossed the link.
   const trySend = () => {
-    if (!waiting) return;
-    if (inFlight > 0 && inFlight + waiting.chunk.length > window) return;
-    const { chunk, callback } = waiting;
-    waiting = null;
-    const leftAt = downlink.send(chunk.length, sentDown);
-    sentDown += chunk.length;
-    lastDelivery = Math.max(leftAt + roundTrip / 2, lastDelivery);
-    inFlight += chunk.length;
-    const now = performance.now();
-    setTimeout(() => {
-      callback();
-      scheduler.drained(chunk.length);
-    }, leftAt - now);
-    toClient.push(lastDelivery, () => client.writable && client.write(chunk));
-    setTimeout(
-      () => {
-        inFlight -= chunk.length;
-        window += chunk.length;
-        trySend();
-      },
-      leftAt + roundTrip - now,
-    );
+    while (waiting && waiting.pieces.length) {
+      const piece = waiting.pieces[0];
+      if (inFlight > 0 && inFlight + piece.length > window) return;
+      waiting.pieces.shift();
+      const leftAt = downlink.send(piece.length, sentDown);
+      sentDown += piece.length;
+      lastDelivery = Math.max(leftAt + roundTrip / 2, lastDelivery);
+      inFlight += piece.length;
+      const now = performance.now();
+      toClient.push(lastDelivery, () => client.writable && client.write(piece));
+      setTimeout(
+        () => {
+          inFlight -= piece.length;
+          window += piece.length;
+          trySend();
+        },
+        leftAt + roundTrip - now,
+      );
+      if (!waiting.pieces.length) {
+        const { callback, size } = waiting;
+        waiting = null;
+        setTimeout(() => {
+          callback();
+          scheduler.drained(size);
+        }, leftAt - now);
+      }
+    }
   };
 
   const socket = new Duplex({
     highWaterMark: 0,
     write(chunk, _encoding, callback) {
-      waiting = { chunk, callback };
+      const pieces = [];
+      for (let offset = 0; offset < chunk.length; offset += SEGMENT)
+        pieces.push(chunk.subarray(offset, offset + SEGMENT));
+      waiting = { pieces, callback, size: chunk.length };
       trySend();
     },
     final(callback) {

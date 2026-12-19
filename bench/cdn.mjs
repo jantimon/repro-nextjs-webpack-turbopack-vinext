@@ -15,7 +15,8 @@ const plainHeaders = (headers) =>
 
 function isCacheable(cacheControl = "") {
   if (/\bimmutable\b/.test(cacheControl)) return true;
-  return Number(/max-age=(\d+)/.exec(cacheControl)?.[1] ?? 0) >= 3600;
+  const maxAge = /\bs-maxage=(\d+)/.exec(cacheControl) ?? /\bmax-age=(\d+)/.exec(cacheControl);
+  return Number(maxAge?.[1] ?? 0) >= 3600;
 }
 
 function encode(body, acceptEncoding = "", cacheable) {
