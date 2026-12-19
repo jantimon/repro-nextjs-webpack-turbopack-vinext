@@ -1,0 +1,27 @@
+// Every colour comes from a CSS variable in styles/colors.css, so a theme
+// switch only changes the variables.
+export const colors = {
+  text: "var(--color-text)",
+  textMuted: "var(--color-text-muted)",
+  textInverse: "var(--color-text-inverse)",
+  background: "var(--color-background)",
+  surface: "var(--color-surface)",
+  surfaceRaised: "var(--color-surface-raised)",
+  border: "var(--color-border)",
+  borderStrong: "var(--color-border-strong)",
+  primary: "var(--color-primary)",
+  primaryHover: "var(--color-primary-hover)",
+  primarySubtle: "var(--color-primary-subtle)",
+  accent: "var(--color-accent)",
+  accentSubtle: "var(--color-accent-subtle)",
+  success: "var(--color-success)",
+  successSubtle: "var(--color-success-subtle)",
+  warning: "var(--color-warning)",
+  warningSubtle: "var(--color-warning-subtle)",
+  danger: "var(--color-danger)",
+  dangerSubtle: "var(--color-danger-subtle)",
+  sale: "var(--color-sale)",
+  rating: "var(--color-rating)",
+  focus: "var(--color-focus)",
+  overlay: "var(--color-overlay)",
+} as const;

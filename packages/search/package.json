@@ -1,0 +1,22 @@
+{
+  "name": "@example/search",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.tsx"
+  },
+  "dependencies": {
+    "@example/cart": "workspace:*",
+    "@example/data": "workspace:*",
+    "@example/product": "workspace:*",
+    "@example/theme": "workspace:*",
+    "@example/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.3.1",
+    "@yak/react": "10.2.3",
+    "next": "16.4.6"
+  }
+}

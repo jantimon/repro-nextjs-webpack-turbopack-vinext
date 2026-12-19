@@ -1,0 +1,38 @@
+{
+  "name": "@example/shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:webpack": "NEXT_DIST_DIR=.next-webpack next build --webpack",
+    "build:turbopack": "NEXT_DIST_DIR=.next-turbopack next build",
+    "build:turbopack:js-max": "NEXT_DIST_DIR=.next-turbopack-js-max TURBOPACK_JS_MAX=1 next build",
+    "build:turbopack:css-graph": "NEXT_DIST_DIR=.next-turbopack-css-graph TURBOPACK_CSS_GRAPH=1 next build",
+    "start:webpack": "NEXT_DIST_DIR=.next-webpack next start --port 3100",
+    "start:turbopack": "NEXT_DIST_DIR=.next-turbopack next start --port 3200",
+    "start:turbopack:js-max": "NEXT_DIST_DIR=.next-turbopack-js-max next start --port 3300",
+    "start:turbopack:css-graph": "NEXT_DIST_DIR=.next-turbopack-css-graph next start --port 3500"
+  },
+  "dependencies": {
+    "@example/account": "workspace:*",
+    "@example/auth": "workspace:*",
+    "@example/campaigns": "workspace:*",
+    "@example/cart": "workspace:*",
+    "@example/checkout": "workspace:*",
+    "@example/data": "workspace:*",
+    "@example/editorial": "workspace:*",
+    "@example/home": "workspace:*",
+    "@example/layout": "workspace:*",
+    "@example/pdp": "workspace:*",
+    "@example/product": "workspace:*",
+    "@example/reviews": "workspace:*",
+    "@example/search": "workspace:*",
+    "@example/service": "workspace:*",
+    "@example/shared": "workspace:*",
+    "@example/theme": "workspace:*",
+    "@example/ui": "workspace:*",
+    "@yak/react": "10.2.3",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

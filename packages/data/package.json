@@ -1,0 +1,14 @@
+{
+  "name": "@example/data",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./cart-context": "./src/cart-context.tsx",
+    "./*": "./src/*.ts"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  }
+}

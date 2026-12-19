@@ -1,0 +1,13 @@
+{
+  "name": "@example/theme",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "peerDependencies": {
+    "@yak/react": "10.2.3"
+  }
+}

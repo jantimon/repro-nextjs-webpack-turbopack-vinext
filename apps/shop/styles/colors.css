@@ -1,0 +1,103 @@
+/* Colour variables. Components read them through theme/colors.yak.ts. */
+:root {
+  --palette-pine-50: #eef6f1;
+  --palette-pine-100: #d5eadd;
+  --palette-pine-200: #aed6bf;
+  --palette-pine-300: #7fbd9b;
+  --palette-pine-400: #4f9f76;
+  --palette-pine-500: #2f8259;
+  --palette-pine-600: #236847;
+  --palette-pine-700: #1c5239;
+  --palette-pine-800: #163f2d;
+  --palette-pine-900: #0f2b1f;
+  --palette-ember-50: #fff3ec;
+  --palette-ember-100: #ffe1cf;
+  --palette-ember-200: #ffc19f;
+  --palette-ember-300: #ff9a66;
+  --palette-ember-400: #f9763b;
+  --palette-ember-500: #e35b1f;
+  --palette-ember-600: #bd4615;
+  --palette-ember-700: #963712;
+  --palette-ember-800: #722b10;
+  --palette-ember-900: #4f1e0b;
+  --palette-stone-0: #ffffff;
+  --palette-stone-50: #f7f7f5;
+  --palette-stone-100: #eeeeea;
+  --palette-stone-200: #dddcd6;
+  --palette-stone-300: #c4c2ba;
+  --palette-stone-400: #a19f95;
+  --palette-stone-500: #7d7b72;
+  --palette-stone-600: #605e57;
+  --palette-stone-700: #47463f;
+  --palette-stone-800: #2f2e2a;
+  --palette-stone-900: #1b1b18;
+  --palette-sky-50: #eef6fd;
+  --palette-sky-100: #d6e9fa;
+  --palette-sky-300: #8cc1ef;
+  --palette-sky-500: #2f87d4;
+  --palette-sky-700: #1b5b94;
+  --palette-sun-50: #fff9e6;
+  --palette-sun-100: #ffefbf;
+  --palette-sun-300: #ffd75c;
+  --palette-sun-500: #f2b200;
+  --palette-sun-700: #a67a00;
+  --palette-berry-50: #fdeef0;
+  --palette-berry-100: #fad4da;
+  --palette-berry-300: #ef8797;
+  --palette-berry-500: #d33650;
+  --palette-berry-700: #96202f;
+
+  --color-text: var(--palette-stone-900);
+  --color-text-muted: var(--palette-stone-600);
+  --color-text-inverse: var(--palette-stone-0);
+  --color-background: var(--palette-stone-50);
+  --color-surface: var(--palette-stone-0);
+  --color-surface-raised: var(--palette-stone-0);
+  --color-border: var(--palette-stone-200);
+  --color-border-strong: var(--palette-stone-400);
+  --color-primary: var(--palette-pine-600);
+  --color-primary-hover: var(--palette-pine-700);
+  --color-primary-subtle: var(--palette-pine-50);
+  --color-accent: var(--palette-ember-500);
+  --color-accent-subtle: var(--palette-ember-50);
+  --color-success: var(--palette-pine-500);
+  --color-success-subtle: var(--palette-pine-50);
+  --color-warning: var(--palette-sun-700);
+  --color-warning-subtle: var(--palette-sun-50);
+  --color-danger: var(--palette-berry-500);
+  --color-danger-subtle: var(--palette-berry-50);
+  --color-sale: var(--palette-berry-500);
+  --color-rating: var(--palette-sun-500);
+  --color-focus: var(--palette-sky-500);
+  --color-overlay: rgb(15 20 18 / 0.48);
+
+  --category-tents: var(--palette-pine-100);
+  --category-backpacks: var(--palette-ember-100);
+  --category-clothing: var(--palette-sky-100);
+  --category-footwear: var(--palette-stone-200);
+  --category-cooking: var(--palette-sun-100);
+  --category-sleeping: var(--palette-berry-100);
+  --category-climbing: var(--palette-stone-100);
+  --category-water: var(--palette-sky-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--palette-stone-50);
+    --color-text-muted: var(--palette-stone-300);
+    --color-text-inverse: var(--palette-stone-900);
+    --color-background: var(--palette-stone-900);
+    --color-surface: var(--palette-stone-800);
+    --color-surface-raised: var(--palette-stone-700);
+    --color-border: var(--palette-stone-700);
+    --color-border-strong: var(--palette-stone-500);
+    --color-primary: var(--palette-pine-300);
+    --color-primary-hover: var(--palette-pine-200);
+    --color-primary-subtle: var(--palette-pine-900);
+    --color-accent-subtle: var(--palette-ember-900);
+    --color-success-subtle: var(--palette-pine-900);
+    --color-warning: var(--palette-sun-300);
+    --color-warning-subtle: var(--palette-sun-700);
+    --color-danger-subtle: var(--palette-berry-700);
+  }
+}
