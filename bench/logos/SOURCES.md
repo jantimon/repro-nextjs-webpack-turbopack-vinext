@@ -1,0 +1,2 @@
+- `webpack.svg`: https://github.com/webpack/media/blob/master/logo/icon.svg, unmodified. Trademark of the OpenJS Foundation, used under https://trademark-policy.openjsf.org/
+- `turbopack.svg`: https://github.com/simple-icons/simple-icons/blob/develop/icons/turbopack.svg (CC0), filled with the brand colour `#FF1E56` that Simple Icons lists. Trademark of Vercel, see https://vercel.com/legal/terms
