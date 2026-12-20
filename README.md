@@ -13,7 +13,7 @@ We compared webpack, Turbopack and [vinext](https://github.com/jantimon/repro-ne
 | <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack |                15 / 164 |                      36.7 KB |            251 ms | 479 ms (+130) |     502 ms (+127) |
 | <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack, fewer JS files (`build:turbopack:js-max`) |                 5 / 164 |                      36.7 KB |            252 ms | 469 ms (+120) |     493 ms (+118) |
 | <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack, graph CSS chunking (`build:turbopack:css-graph`) |                15 / 173 |                      37.4 KB |            255 ms | 483 ms (+134) |     502 ms (+127) |
-| [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |            268 ms | 460 ms (+111) |     500 ms (+125) |
+| <img src="bench/logos/vinext.svg" height="16" alt=""> [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |            268 ms | 460 ms (+111) |     500 ms (+125) |
 
 webpack, CSS first adds one inline script after the stylesheets, so Chrome loads the CSS before the JavaScript, as Turbopack's output does.
 
