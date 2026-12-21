@@ -2,39 +2,39 @@
 
 We compared webpack, Turbopack and [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) to see how the choice of bundler affects the experience of **end users** of Next.js sites.
 
-<img src="hero.svg" width="880" alt="Product page in Chrome, emulated: iPhone 13 profile, 4G, one filmstrip per build. Turbopack paints first: first paint at 246 ms after first byte, webpack at 259 ms, vinext at 272 ms. webpack is hydrated at 340 ms, Turbopack at 472 ms (132 ms later), vinext at 454 ms (114 ms later). Files at start: webpack 20 JS and 4 CSS, Turbopack 15 JS and 164 CSS, vinext 129 JS and 107 CSS.">
+<img src="hero.svg" width="880" alt="Product page in Chrome, emulated: iPhone 13 profile, 4G, one filmstrip per build. Turbopack paints first: first paint at 248 ms after first byte, webpack at 260 ms, vinext at 278 ms. webpack is hydrated at 336 ms, Turbopack at 466 ms (130 ms later), vinext at 456 ms (120 ms later). Files at start: webpack 20 JS and 4 CSS, Turbopack 12 JS and 164 CSS, vinext 129 JS and 107 CSS.">
 
 ## Chrome, emulated: iPhone 13 profile, throttled 4G
 
 | Build                                                       | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |      Hydrated | First working tap |
 | ----------------------------------------------------------- | ----------------------: | ---------------------------: | ----------------: | ------------: | ----------------: |
-| <img src="bench/logos/webpack.svg" height="16" alt=""> webpack |                  20 / 4 |                      14.6 KB |            259 ms |        340 ms |            373 ms |
-| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack |                15 / 164 |                      36.7 KB |            246 ms | 472 ms (+132) |     500 ms (+127) |
-| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack, fewer JS files (`build:turbopack:js-max`) |                 5 / 164 |                      36.7 KB |            242 ms | 455 ms (+115) |     483 ms (+110) |
-| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack, graph CSS chunking (`build:turbopack:css-graph`) |                15 / 173 |                      37.4 KB |            248 ms | 475 ms (+135) |     499 ms (+126) |
-| <img src="bench/logos/vinext.svg" height="16" alt=""> [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |            272 ms | 454 ms (+114) |     487 ms (+114) |
+| <img src="bench/logos/webpack.svg" height="16" alt=""> webpack |                  20 / 4 |                      14.6 KB |            260 ms |        336 ms |            358 ms |
+| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack |                12 / 164 |                      36.7 KB |            248 ms | 466 ms (+130) |     491 ms (+133) |
+| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack, fewer JS files (`build:turbopack:js-max`) |                 3 / 164 |                      36.7 KB |            248 ms | 505 ms (+169) |     531 ms (+173) |
+| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack, graph CSS chunking (`build:turbopack:css-graph`) |                12 / 173 |                      37.4 KB |            254 ms | 468 ms (+132) |     496 ms (+138) |
+| <img src="bench/logos/vinext.svg" height="16" alt=""> [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |            278 ms | 456 ms (+120) |     492 ms (+134) |
 
-`/product/tarnwick-ridge-2-tent`, 4G (60 ms RTT, 9 Mbit/s down, 1.5 Mbit/s up), HTTP/2, median of 30 runs, ms after the HTML's first byte. Next.js 16.4.6, vinext 1.4.9, React 19.3.1, `@yak/react` 10.2.3.
+`/product/tarnwick-ridge-2-tent`, 4G (60 ms RTT, 9 Mbit/s down, 1.5 Mbit/s up), HTTP/2, median of 30 runs, ms after the HTML's first byte. Next.js 16.5.3, vinext 1.4.9, React 19.3.1, `@yak/react` 10.2.3.
 
 ## Real devices on [BrowserStack](https://www.browserstack.com/open-source) (open source program)
 
-### iPhone 13, iOS 18.3.1, Safari 18.3
+### iPhone 13, iOS 18.4.1, Safari 18.4
 
 | Build     | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |       Hydrated | First working tap |
 | --------- | ----------------------: | ---------------------------: | ----------------: | -------------: | ----------------: |
-| <img src="bench/logos/webpack.svg" height="16" alt=""> webpack |                  20 / 4 |                      14.6 KB |            594 ms |        1006 ms |                 – |
-| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack |                15 / 164 |                      36.7 KB |           1175 ms | 1262 ms (+256) |                 – |
-| <img src="bench/logos/vinext.svg" height="16" alt=""> [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |            631 ms | 1382 ms (+376) |                 – |
+| <img src="bench/logos/webpack.svg" height="16" alt=""> webpack |                  20 / 4 |                      14.6 KB |            570 ms |         900 ms |                 – |
+| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack |                12 / 164 |                      36.7 KB |            996 ms | 1218 ms (+318) |                 – |
+| <img src="bench/logos/vinext.svg" height="16" alt=""> [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |            573 ms | 1331 ms (+431) |                 – |
 
 ### Moto G71, Android 11, Chrome 152
 
 | Build     | JS / CSS files at start | Render-blocking CSS (Brotli) | First paint (FCP) |       Hydrated | First working tap |
 | --------- | ----------------------: | ---------------------------: | ----------------: | -------------: | ----------------: |
-| <img src="bench/logos/webpack.svg" height="16" alt=""> webpack |                  20 / 4 |                      14.6 KB |            906 ms |        1306 ms |                 – |
-| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack |                15 / 164 |                      36.7 KB |            838 ms | 1662 ms (+356) |                 – |
-| <img src="bench/logos/vinext.svg" height="16" alt=""> [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |           1400 ms | 1677 ms (+371) |                 – |
+| <img src="bench/logos/webpack.svg" height="16" alt=""> webpack |                  20 / 4 |                      14.6 KB |           1934 ms |        2309 ms |                 – |
+| <img src="bench/logos/turbopack.svg" height="16" alt=""> Turbopack |                12 / 164 |                      36.7 KB |           1276 ms | 2411 ms (+102) |                 – |
+| <img src="bench/logos/vinext.svg" height="16" alt=""> [vinext](https://github.com/jantimon/repro-nextjs-webpack-turbopack-vinext/tree/vinext) |               129 / 107 |                      30.0 KB |           1618 ms | 1877 ms (-432) |                 – |
 
-Median of 10 runs, through BrowserStack's tunnel (130–160 ms round trip) to the same server.
+Median of 10 runs, through BrowserStack's tunnel (150–340 ms round trip) to the same server.
 
 ## Reproduce on branch `vinext`
 
